@@ -219,7 +219,7 @@ function setupEventListeners() {
       addToCart(selectedProduct, currentOption.color, sizeObj, qty);
       closeModals();
       openCart();
-      showToast(`"${selectedProduct.name}" 이(가) 장바구니에 담겼습니다.`);
+      showToast(`"${selectedProduct.name}" 이(가) 장바구니에 담겼습니다.`, 'center');
     });
   }
 
@@ -823,7 +823,7 @@ function quickAddToCart(productId) {
   const col = (p.colors && p.colors[0]) ? p.colors[0] : { name: "기본", extraPrice: 0 };
   const sz = (p.sizes && p.sizes[0]) ? p.sizes[0] : { name: "기본", extraPrice: 0 };
   addToCart(p, col, sz, 1);
-  showToast(`"${p.name}" 이(가) 장바구니에 담겼습니다.`);
+  showToast(`"${p.name}" 이(가) 장바구니에 담겼습니다.`, 'center');
   openCart();
 }
 
@@ -1636,8 +1636,9 @@ window.deleteCustomProduct = function(id) {
 
 // 10. 토스트 알림창
 let toastTimer = null;
-function showToast(message) {
+function showToast(message, position = 'corner') {
   if (!toastEl) return;
+  toastEl.classList.toggle('toast-center', position === 'center');
   toastEl.textContent = message;
   toastEl.classList.add('active');
   clearTimeout(toastTimer);
