@@ -140,7 +140,7 @@ let uploadedDetailImagesBase64 = [];
 
 // 1. 초기화
 document.addEventListener('DOMContentLoaded', () => {
-  initMockOrdersIfNeeded();
+
   renderProducts();
   renderReviews();
   updateCartUI();
@@ -153,26 +153,6 @@ document.addEventListener('DOMContentLoaded', () => {
   renderRecentViews();
   setupAdminSystem();
 });
-
-// 테스트용 모의 주문 내역 초기화 (최초 1회)
-function initMockOrdersIfNeeded() {
-  if (orders.length === 0) {
-    orders = [
-      {
-        orderId: 'NS-20241005-01',
-        name: '홍길동',
-        phone: '010-1234-5678',
-        address: '서울특별시 강남구 테헤란로 152 101동 1204호',
-        date: new Date().toLocaleDateString('ko-KR', { year: 'numeric', month: '2-digit', day: '2-digit' }),
-        productSummary: 'NS 프리미엄 웜 플리스 극세사 담요 (테라코타 카멜, 싱글)',
-        totalPrice: 38900,
-        status: '배송준비중',
-        trackingNumber: '우체국택배 6892-4112-9901'
-      }
-    ];
-    localStorage.setItem('ns_orders', JSON.stringify(orders));
-  }
-}
 
 // 2. 이벤트 리스너 등록
 function setupEventListeners() {
@@ -466,7 +446,7 @@ function setupOrderLookup() {
                   <strong style="color:var(--color-espresso); font-size:0.92rem;">주문번호: ${item.orderId}</strong>
                   <div style="font-size:0.78rem; color:var(--color-muted); margin-top:2px;">주문일자: ${item.date || '최근'}</div>
                 </div>
-                <span class="order-status-badge">🚚 ${item.status || '배송준비중'}</span>
+                <span class="order-status-badge">🚚 모의 주문</span>
               </div>
               <div style="font-size:0.86rem; line-height:1.6; color:var(--color-mocha);">
                 <div><strong>주문상품:</strong> ${item.productSummary || item.name}</div>
@@ -1069,12 +1049,12 @@ function handleCheckoutSubmit(e) {
   submitBtn.disabled = true;
   submitBtn.innerHTML = `
     <svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" style="animation:spin 1s linear infinite;"><circle cx="12" cy="12" r="10" stroke-opacity="0.25"></circle><path d="M12 2a10 10 0 0 1 10 10"></path></svg>
-    안전하게 결제 처리 중...
+    모의 주문 확인 중…
   `;
 
   setTimeout(() => {
     submitBtn.disabled = false;
-    submitBtn.innerHTML = '결제하기';
+    submitBtn.innerHTML = '모의 주문 확인하기';
 
     receiptDetailsEl.innerHTML = `
       <div class="receipt-line"><span>주문번호</span><strong>${orderId}</strong></div>
@@ -1097,8 +1077,8 @@ function handleCheckoutSubmit(e) {
       date: new Date().toLocaleDateString('ko-KR', { year: 'numeric', month: '2-digit', day: '2-digit' }),
       productSummary: `${cart[0].name} (${cart[0].color}, ${cart[0].size}) 외 ${cart.length - 1 > 0 ? (cart.length - 1) + '건' : '1개'}`,
       totalPrice: finalTotal,
-      status: '배송준비중',
-      trackingNumber: '우체국택배 배송 접수 준비중'
+      status: '모의 주문',
+      trackingNumber: '배송 대상 아님'
     };
     orders.unshift(newOrderRecord);
     localStorage.setItem('ns_orders', JSON.stringify(orders));
@@ -1110,7 +1090,7 @@ function handleCheckoutSubmit(e) {
     checkoutModal.classList.remove('active');
     successModal.classList.add('active');
 
-    showToast('주문 및 결제가 성공적으로 완료되었습니다!');
+    showToast('모의 주문입니다. 실제 결제되지 않았습니다.');
   }, 1200);
 }
 
