@@ -235,7 +235,7 @@ function setupEventListeners() {
       const qty = parseInt(modalQtyInput.value, 10) || 1;
       const sizeObj = (selectedProduct.sizes && selectedProduct.sizes[modalSizeSelect.selectedIndex]) || { name: '기본', extraPrice: 0 };
       addToCart(selectedProduct, currentOption.color, sizeObj, qty);
-      showToast(`"${selectedProduct.name}" 이(가) 장바구니에 담겼습니다.`, 'center');
+      confirmCartAddition(selectedProduct.name, currentOption.color.name, sizeObj.name, qty);
     });
   }
 
@@ -832,6 +832,7 @@ function renderProductPage(productId) {
       swatch.classList.add('selected');
       currentOption.color = col;
       modalColorName.textContent = col.name;
+      updateModalPrice();
     });
     modalSwatches.appendChild(swatch);
   });
@@ -873,7 +874,7 @@ function updateModalPrice() {
   const qty = parseInt(modalQtyInput.value, 10) || 1;
   const sizes = selectedProduct.sizes && selectedProduct.sizes.length > 0 ? selectedProduct.sizes : [{ name: "기본", extraPrice: 0 }];
   const sizeObj = sizes[modalSizeSelect.selectedIndex] || sizes[0];
-  const unitPrice = selectedProduct.price + (sizeObj.extraPrice || 0);
+  const unitPrice = selectedProduct.price + (sizeObj.extraPrice || 0) + (currentOption.color.extraPrice || 0);
   const totalPrice = unitPrice * qty;
 
   modalPrice.textContent = `${totalPrice.toLocaleString()}원`;
@@ -881,6 +882,17 @@ function updateModalPrice() {
 }
 
 // 5. 장바구니 로직
+function confirmCartAddition(name, color, size, qty) {
+  const dialog = document.getElementById('cartConfirmation');
+  document.getElementById('cartConfirmationItem').textContent = name + ' · ' + color + ' · ' + size + ' · ' + qty + '개';
+  document.getElementById('viewAddedCart').onclick = () => {
+    dialog.close();
+    if (cartDrawer) openCart();
+    else location.assign('/?cart=1');
+  };
+  dialog.showModal();
+}
+
 function quickAddToCart(productId) {
   const all = getAllProducts();
   const p = all.find(x => x.id === productId);
@@ -888,14 +900,13 @@ function quickAddToCart(productId) {
   const col = (p.colors && p.colors[0]) ? p.colors[0] : { name: "기본", extraPrice: 0 };
   const sz = (p.sizes && p.sizes[0]) ? p.sizes[0] : { name: "기본", extraPrice: 0 };
   addToCart(p, col, sz, 1);
-  showToast(`"${p.name}" 이(가) 장바구니에 담겼습니다.`, 'center');
-  openCart();
+  confirmCartAddition(p.name, col.name, sz.name, 1);
 }
 
 function addToCart(product, color, size, qty = 1) {
   const cartKey = `${product.id}_${color.name}_${size.name}`;
   const existing = cart.find(item => item.key === cartKey);
-  const unitPrice = product.price + (size.extraPrice || 0);
+  const unitPrice = product.price + (size.extraPrice || 0) + (color.extraPrice || 0);
   const img = product.images && product.images[0] ? product.images[0] : 'images/blanket_fluffy.jpg';
 
   if (existing) {

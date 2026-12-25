@@ -26,7 +26,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Sans+KR:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=cart4">
+  <link rel="stylesheet" href="style.css?v=purchase5">
 </head>
 <body>
 
@@ -869,6 +869,11 @@
 
   <!-- Application Scripts -->
   <script src="products.js?v=11"></script>
-  <script src="app.js?v=cart-once"></script>
+  <script src="app.js?v=purchase5"></script>
+<dialog class="cart-confirmation" id="cartConfirmation" aria-labelledby="cartConfirmationTitle">
+  <h2 id="cartConfirmationTitle">장바구니에 담았습니다</h2>
+  <p id="cartConfirmationItem"></p>
+  <div class="purchase-actions"><button type="button" onclick="this.closest('dialog').close()" autofocus>계속 쇼핑</button><button type="button" id="viewAddedCart">장바구니 보기</button></div>
+</dialog>
 </body>
 </html>
