@@ -141,6 +141,18 @@ let uploadedDetailImagesBase64 = [];
 // 1. 초기화
 document.addEventListener('DOMContentLoaded', () => {
 
+  const params = new URLSearchParams(location.search);
+  const productId = params.get('product');
+  if (document.getElementById('product-page')) {
+    setupEventListeners();
+    setupModalTabs();
+    renderProductPage(productId);
+    return;
+  }
+  if (productId) {
+    location.replace(productUrl(productId));
+    return;
+  }
   renderProducts();
   renderReviews();
   updateCartUI();
@@ -152,8 +164,7 @@ document.addEventListener('DOMContentLoaded', () => {
   setupFloatingWidgets();
   renderRecentViews();
   setupAdminSystem();
-  const productId = new URLSearchParams(location.search).get("product");
-  if (productId) openProductDetail(productId);
+  if (params.get('cart') === '1') openCart();
 });
 
 // 2. 이벤트 리스너 등록
@@ -219,8 +230,6 @@ function setupEventListeners() {
       const qty = parseInt(modalQtyInput.value, 10) || 1;
       const sizeObj = (selectedProduct.sizes && selectedProduct.sizes[modalSizeSelect.selectedIndex]) || { name: '기본', extraPrice: 0 };
       addToCart(selectedProduct, currentOption.color, sizeObj, qty);
-      closeModals();
-      openCart();
       showToast(`"${selectedProduct.name}" 이(가) 장바구니에 담겼습니다.`, 'center');
     });
   }
@@ -232,8 +241,7 @@ function setupEventListeners() {
       const qty = parseInt(modalQtyInput.value, 10) || 1;
       const sizeObj = (selectedProduct.sizes && selectedProduct.sizes[modalSizeSelect.selectedIndex]) || { name: '기본', extraPrice: 0 };
       addToCart(selectedProduct, currentOption.color, sizeObj, qty);
-      closeModals();
-      openCart();
+      location.assign('/?cart=1');
     });
   }
 
@@ -545,7 +553,7 @@ function setupFloatingWidgets() {
 }
 
 // 카카오톡 채널 모달 오픈
-const defaultOrderTemplate = orderTemplateText.textContent;
+const defaultOrderTemplate = orderTemplateText?.textContent || '';
 window.openKakaoModal = function() {
   orderTemplateText.textContent = defaultOrderTemplate;
   closeModals();
@@ -672,7 +680,7 @@ function renderProducts() {
           ${(product.tags || []).slice(0, 3).map(t => `<span class="tag-chip">#${t}</span>`).join('')}
         </div>
 
-        <h3 class="product-name" onclick="openProductDetail('${product.id}')">${product.name}</h3>
+        <h3 class="product-name"><a href="${productUrl(product.id)}">${product.name}</a></h3>
         <p class="product-sub">${product.subtitle || ''}</p>
 
         <div class="product-price-row">
@@ -697,10 +705,23 @@ function renderProducts() {
 }
 
 // 4. 상품 상세 모달 오픈
-function openProductDetail(productId) {
+function productUrl(id) {
+  return 'product.html?product=' + encodeURIComponent(id);
+}
+
+function openProductDetail(id) {
+  location.assign(productUrl(id));
+}
+
+function renderProductPage(productId) {
   const all = getAllProducts();
   selectedProduct = all.find(p => p.id === productId);
-  if (!selectedProduct) return;
+  if (!selectedProduct) {
+    document.getElementById('productMissing').hidden = false;
+    return;
+  }
+  document.title = selectedProduct.name + ' | NS HOME';
+  document.getElementById('product-page').hidden = false;
 
   // 최근 본 상품에 기록
   addRecentView(selectedProduct);
@@ -810,9 +831,7 @@ function openProductDetail(productId) {
 
   updateModalPrice();
 
-  modalBackdrop.classList.add('active');
-  detailModal.classList.add('active');
-  document.body.style.overflow = 'hidden';
+
 }
 
 function updateModalPrice() {
