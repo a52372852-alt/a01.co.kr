@@ -152,6 +152,8 @@ document.addEventListener('DOMContentLoaded', () => {
   setupFloatingWidgets();
   renderRecentViews();
   setupAdminSystem();
+  const productId = new URLSearchParams(location.search).get("product");
+  if (productId) openProductDetail(productId);
 });
 
 // 2. 이벤트 리스너 등록
@@ -231,7 +233,7 @@ function setupEventListeners() {
       const sizeObj = (selectedProduct.sizes && selectedProduct.sizes[modalSizeSelect.selectedIndex]) || { name: '기본', extraPrice: 0 };
       addToCart(selectedProduct, currentOption.color, sizeObj, qty);
       closeModals();
-      openCheckout();
+      openCart();
     });
   }
 
@@ -278,8 +280,16 @@ function setupEventListeners() {
         showToast('장바구니가 비어 있습니다.');
         return;
       }
-      closeModals();
-      openCheckout();
+      const consent = document.getElementById('saleTerms');
+      if (!consent.checked) {
+        consent.focus();
+        showToast('전자상거래 이용약관을 확인하고 동의해 주세요.');
+        return;
+      }
+      openKakaoModal();
+      const lines = cart.map(item => item.name + ' / ' + item.color + ' / ' + item.size + ' × ' + item.qty + ' · ' + (item.unitPrice * item.qty).toLocaleString() + '원');
+      orderTemplateText.textContent = ['[엔에스 홈 주문 신청]', ...lines, '배송비 ' + document.getElementById('cartShipping').textContent, '할인 ' + (welcomeCouponApplied ? '3,000원' : '0원'), '결제 예정 금액 ' + document.getElementById('cartTotal').textContent, '전자상거래 이용약관 확인 및 동의'].join('\n');
+      consent.checked = false;
     });
   }
 
@@ -525,17 +535,19 @@ function setupFloatingWidgets() {
         navigator.clipboard.writeText(template).then(() => {
           showToast('📋 주문 양식이 복사되었습니다! 카카오톡 채팅방에 붙여넣어 주세요.');
         }).catch(() => {
-          showToast('📋 주문 양식이 복사되었습니다.');
+          window.prompt('주문 내용을 선택하여 복사해 주세요.', template);
         });
       } else {
-        showToast('📋 주문 양식이 복사되었습니다.');
+        window.prompt('주문 내용을 선택하여 복사해 주세요.', template);
       }
     });
   }
 }
 
 // 카카오톡 채널 모달 오픈
+const defaultOrderTemplate = orderTemplateText.textContent;
 window.openKakaoModal = function() {
+  orderTemplateText.textContent = defaultOrderTemplate;
   closeModals();
   if (modalBackdrop) modalBackdrop.classList.add('active');
   if (kakaoConsultModal) {
