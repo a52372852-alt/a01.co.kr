@@ -246,34 +246,10 @@ function setupEventListeners() {
       const qty = parseInt(modalQtyInput.value, 10) || 1;
       const sizeObj = (selectedProduct.sizes && selectedProduct.sizes[modalSizeSelect.selectedIndex]) || { name: '기본', extraPrice: 0 };
       const unitPrice = selectedProduct.price + (sizeObj.extraPrice || 0) + (currentOption.color.extraPrice || 0);
-      const subtotal = unitPrice * qty;
-      const shipping = subtotal >= 30000 ? 0 : 3000;
-      const panel = document.getElementById('directOrderReview');
-      document.getElementById('directOrderText').value = [
-        '[엔에스 홈 주문 신청]', selectedProduct.name,
-        currentOption.color.name + ' / ' + sizeObj.name + ' × ' + qty,
-        '상품 금액 ' + subtotal.toLocaleString() + '원',
-        '배송비 ' + shipping.toLocaleString() + '원',
-        '결제 예정 금액 ' + (subtotal + shipping).toLocaleString() + '원'
-      ].join('\n');
-      panel.hidden = false;
-      panel.querySelector("input").checked = false;
-      panel.scrollIntoView({block: 'center'});
-
-    });
-  }
-
-  const review = document.getElementById('directOrderReview');
-  if (review) {
-    review.addEventListener('submit', async event => {
-      event.preventDefault();
-      const text = document.getElementById('directOrderText').value + '\n전자상거래 이용약관 확인 및 동의';
-      try {
-        await navigator.clipboard.writeText(text);
-      } catch {
-        window.prompt('채팅방에 보낼 주문 내용을 복사해 주세요.', text);
-      }
-      location.assign('https://pf.kakao.com/_TxefXX/chat');
+      openStoreCheckout([{
+        id: selectedProduct.id, name: selectedProduct.name, color: currentOption.color.name,
+        size: sizeObj.name, qty, unitPrice
+      }]);
     });
   }
 
@@ -320,16 +296,7 @@ function setupEventListeners() {
         showToast('장바구니가 비어 있습니다.');
         return;
       }
-      const consent = document.getElementById('saleTerms');
-      if (!consent.checked) {
-        consent.focus();
-        showToast('전자상거래 이용약관을 확인하고 동의해 주세요.');
-        return;
-      }
-      openKakaoModal();
-      const lines = cart.map(item => item.name + ' / ' + item.color + ' / ' + item.size + ' × ' + item.qty + ' · ' + (item.unitPrice * item.qty).toLocaleString() + '원');
-      orderTemplateText.textContent = ['[엔에스 홈 주문 신청]', ...lines, '배송비 ' + document.getElementById('cartShipping').textContent, '할인 ' + (welcomeCouponApplied ? '3,000원' : '0원'), '결제 예정 금액 ' + document.getElementById('cartTotal').textContent, '전자상거래 이용약관 확인 및 동의'].join('\n');
-      consent.checked = false;
+      openStoreCheckout(cart, welcomeCouponApplied ? 3000 : 0);
     });
   }
 
@@ -868,8 +835,7 @@ function renderProductPage(productId) {
 }
 
 function updateModalPrice() {
-  const review = document.getElementById("directOrderReview");
-  if (review) review.hidden = true;
+
   if (!selectedProduct) return;
   const qty = parseInt(modalQtyInput.value, 10) || 1;
   const sizes = selectedProduct.sizes && selectedProduct.sizes.length > 0 ? selectedProduct.sizes : [{ name: "기본", extraPrice: 0 }];
@@ -882,6 +848,11 @@ function updateModalPrice() {
 }
 
 // 5. 장바구니 로직
+function openStoreCheckout(items, discount = 0) {
+  sessionStorage.setItem('ns_checkout_selection', JSON.stringify({items, discount}));
+  location.assign('/checkout.html');
+}
+
 function confirmCartAddition(name, color, size, qty) {
   const dialog = document.getElementById('cartConfirmation');
   document.getElementById('cartConfirmationItem').textContent = name + ' · ' + color + ' · ' + size + ' · ' + qty + '개';

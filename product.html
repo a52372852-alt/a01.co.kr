@@ -33,13 +33,7 @@
 
 <div class="purchase-total"><span>상품 합계</span><strong id="modalPrice"></strong></div>
 <div class="purchase-actions"><button type="button" id="modalAddToCartBtn">장바구니 담기</button><button type="button" id="modalBuyNowBtn">바로구매</button></div>
-<form id="directOrderReview" hidden class="purchase-review">
-<h2>카카오톡 주문 신청</h2>
-<textarea id="directOrderText" aria-label="주문 상품과 금액" readonly rows="7" style="width:100%;padding:12px"></textarea>
-<p><label><input type="checkbox" required> <a href="/terms.html" target="_blank" rel="noopener">전자상거래 이용약관</a>에 동의합니다.</label></p>
-<p>복사한 주문 내용을 판매자 채팅방에 붙여넣어 보내 주세요.</p>
-<button class="btn-modal-buy" type="submit">주문 내용 복사하고 채팅방 열기</button>
-</form></div></section><section class="purchase-details">        <!-- Detail Tabs -->
+</div></section><section class="purchase-details">        <!-- Detail Tabs -->
         <div class="modal-tabs">
           <button type="button" class="modal-tab-btn active" data-tab="tabDesc">상품소개</button>
           <button type="button" class="modal-tab-btn" data-tab="tabSpecs">소재 & 세탁</button>
@@ -78,7 +72,7 @@
         </div>
       </section></main><p id="productMissing" hidden>상품을 찾을 수 없습니다. <a href="/#products">상품 목록 보기</a></p>
 <footer style="text-align:center;padding:24px"><a href="/terms.html">이용약관</a> · <a href="/privacy.html">개인정보처리방침</a></footer>
-<div class="toast" id="toast" role="status"></div><script src="products.js"></script><script src="app.js?v=purchase5"></script><dialog class="cart-confirmation" id="cartConfirmation" aria-labelledby="cartConfirmationTitle">
+<div class="toast" id="toast" role="status"></div><script src="products.js"></script><script src="app.js?v=checkout6"></script><dialog class="cart-confirmation" id="cartConfirmation" aria-labelledby="cartConfirmationTitle">
   <h2 id="cartConfirmationTitle">장바구니에 담았습니다</h2>
   <p id="cartConfirmationItem"></p>
   <div class="purchase-actions"><button type="button" onclick="this.closest('dialog').close()" autofocus>계속 쇼핑</button><button type="button" id="viewAddedCart">장바구니 보기</button></div>

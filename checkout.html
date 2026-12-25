@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>주문서 | NS HOME</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf8f5;color:#372b23;font:16px/1.6 system-ui,sans-serif}main,nav{max-width:760px;margin:auto;padding:20px}nav{display:flex;justify-content:space-between;border-bottom:1px solid #dfd8cf}a{color:inherit}section{background:white;border:1px solid #e3ddd6;border-radius:12px;padding:20px;margin:14px 0}h1,h2,p{margin:0 0 10px}h2{font-size:20px}label{display:block;margin:12px 0}input:not([type=checkbox]){display:block;width:100%;padding:10px;border:1px solid #baafa4;border-radius:6px;font:inherit}ul{padding-left:20px}li{margin-bottom:8px}dl{display:grid;grid-template-columns:1fr auto;gap:6px}dd{margin:0;text-align:right}button{width:100%;padding:14px;border:0;border-radius:8px;font:inherit;background:#e4dfda;color:#584c42}
+</style></head><body><nav><a href="/">NS HOME</a><a href="/?cart=1">장바구니 보기</a></nav><main><h1>주문서</h1>
+<p id="empty" hidden>주문할 상품이 없습니다. <a href="/#products">상품 선택하기</a></p>
+<div id="order" hidden><section><h2>주문 상품</h2><ul id="items"></ul></section>
+<section><h2>배송지 정보</h2><label>받는 분<input autocomplete="shipping name" required></label><label>연락처<input type="tel" autocomplete="shipping tel" required></label><label>주소<input autocomplete="shipping address-line1" required></label><label>상세 주소<input autocomplete="shipping address-line2"></label><label>배송 요청사항 (선택)<input maxlength="200"></label></section>
+<section><h2>결제 금액</h2><dl><dt>상품 금액</dt><dd id="subtotal"></dd><dt>배송비</dt><dd id="shipping"></dd><dt>쿠폰 할인</dt><dd id="discount"></dd><dt><strong>최종 결제 예정 금액</strong></dt><dd><strong id="total"></strong></dd></dl></section>
+<section><h2>결제 수단</h2><p>결제 서비스 준비 중입니다. 현재 주문 접수와 결제가 불가능합니다.</p><label><input type="checkbox"> <a href="/terms.html" target="_blank" rel="noopener">이용약관</a>과 주문 내용을 확인했습니다.</label><a href="/privacy.html" target="_blank" rel="noopener">개인정보처리방침</a></section><button type="button" disabled>결제 준비 중</button></div>
+</main><script src="/store-checkout.js"></script></body></html>
