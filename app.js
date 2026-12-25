@@ -164,7 +164,12 @@ document.addEventListener('DOMContentLoaded', () => {
   setupFloatingWidgets();
   renderRecentViews();
   setupAdminSystem();
-  if (params.get('cart') === '1') openCart();
+  if (params.get('cart') === '1') {
+    const url = new URL(location.href);
+    url.searchParams.delete('cart');
+    history.replaceState(history.state, '', url);
+    openCart();
+  }
 });
 
 // 2. 이벤트 리스너 등록
