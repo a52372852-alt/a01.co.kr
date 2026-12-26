@@ -2618,3 +2618,9 @@ img {
  .purchase-nav {padding:14px 16px}
  .purchase-gallery > img {aspect-ratio:auto;height:min(36vh,320px)}
 }
+
+/* Space around the animated blanket detail. */
+#modalDetailImages img[src$="/blanket-loop.webp"] {
+  margin-top: 100px !important;
+  margin-bottom: 100px !important;
+}
