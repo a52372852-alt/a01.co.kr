@@ -11,7 +11,7 @@ const PRODUCTS = [
     rating: 4.98,
     reviewCount: 426,
     images: [
-      "images/blanket_knee_thumb.jpg"
+      "images/cozy-knee-gray.jpg"
     ],
     detailImages: [
       "images/detail/knee_detail_01_v2.png",
@@ -51,7 +51,7 @@ const PRODUCTS = [
     rating: 4.95,
     reviewCount: 382,
     images: [
-      "images/blanket_knee_thumb.jpg"
+      "images/cozy-knee-beige.jpg"
     ],
     detailImages: [
       "images/detail/knee_detail_01_v2.png",
@@ -91,7 +91,7 @@ const PRODUCTS = [
     rating: 4.9,
     reviewCount: 185,
     images: [
-      "images/blanket_knee_thumb.jpg"
+      "images/cozy-knee-blue.jpg"
     ],
     detailImages: [
       "images/detail/knee_detail_01_v2.png",
