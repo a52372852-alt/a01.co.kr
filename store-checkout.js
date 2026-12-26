@@ -1,6 +1,7 @@
 function renderOrder() {
   const selection = JSON.parse(sessionStorage.getItem('ns_checkout_selection') || 'null');
   if (!Array.isArray(selection?.items) || !selection.items.length) return false;
+  if (selection.items.some(item => retiredProductIds.has(item?.id))) return false;
   let subtotal = 0;
   const list = document.createDocumentFragment();
   for (const item of selection.items) {

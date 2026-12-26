@@ -3,10 +3,10 @@
 // 상태 관리
 let currentFilter = 'all';
 let searchKeyword = '';
-let cart = JSON.parse(localStorage.getItem('ns_cart') || '[]');
-let customProducts = JSON.parse(localStorage.getItem('ns_custom_products') || '[]');
+let cart = JSON.parse(localStorage.getItem('ns_cart') || '[]').filter(item => !retiredProductIds.has(item.id));
+let customProducts = JSON.parse(localStorage.getItem('ns_custom_products') || '[]').filter(item => !retiredProductIds.has(item.id));
 let orders = JSON.parse(localStorage.getItem('ns_orders') || '[]');
-let recentViews = JSON.parse(localStorage.getItem('ns_recent_views') || '[]');
+let recentViews = JSON.parse(localStorage.getItem('ns_recent_views') || '[]').filter(item => !retiredProductIds.has(item.id));
 let welcomeCouponApplied = false;
 let selectedProduct = null;
 let currentOption = {

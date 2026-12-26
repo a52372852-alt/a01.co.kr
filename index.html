@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
   <title>NS HOME | 엔에스 홈 - 사계절의 온도를 전하는 프리미엄 계절 라이프스타일 샵</title>
-  <meta name="description" content="NS 웜 플리스 극세사 담요, 캐시미어 블랭킷부터 여름 완판 암막 양산과 에어로 넥쿨러까지. 사계절의 온도를 완성하는 NS HOME 공식 자사몰">
+  <meta name="description" content="코지 무릎담요와 소파·침대용 극세사 담요. 사계절의 온도를 완성하는 NS HOME 공식 자사몰">
   <link rel="canonical" href="https://a01.co.kr/">
 
   <!-- Open Graph / SNS Share -->
@@ -13,7 +13,7 @@
   <meta property="og:url" content="https://a01.co.kr/">
   <meta property="og:site_name" content="NS HOME (엔에스 홈)">
   <meta property="og:title" content="NS HOME | 사계절의 온도를 전하는 프리미엄 부티크">
-  <meta property="og:description" content="NS 웜 플리스 극세사 담요, 캐시미어 블랭킷 & 여름 완판 아카이브. 공식 자사몰 첫 구매 3,000원 쿠폰 & 무료배송">
+  <meta property="og:description" content="코지 무릎담요와 소파·침대용 극세사 담요. 공식 자사몰 첫 구매 3,000원 쿠폰 & 무료배송">
   <meta property="og:image" content="https://a01.co.kr/images/hero.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="NS HOME | 엔에스 홈 공식 자사몰">
@@ -50,14 +50,13 @@
       <!-- Header Search Bar -->
       <div class="header-search-wrap">
         <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-        <input type="text" id="headerSearchInput" class="header-search-input" placeholder="어떤 상품을 찾으시나요? (예: 담요, 양산, 카멜)" aria-label="상품 검색">
+        <input type="text" id="headerSearchInput" class="header-search-input" placeholder="어떤 상품을 찾으시나요? (예: 담요, 코지 블루)" aria-label="상품 검색">
         <button type="button" id="headerSearchClear" class="search-clear-btn" aria-label="검색어 지우기" style="display:none;">&times;</button>
       </div>
 
       <nav aria-label="주요 메뉴">
         <ul class="nav-links">
           <li><a href="#products" class="nav-link active">윈터 담요 컬렉션 <span class="nav-tag">HOT</span></a></li>
-          <li><a href="#products" class="nav-link" onclick="document.querySelector('[data-filter=summer]').click()">서머 아카이브</a></li>
           <li><a href="#brand" class="nav-link">브랜드 스토리</a></li>
           <li><a href="#reviews" class="nav-link">실구매자 리뷰</a></li>
         </ul>
@@ -151,7 +150,7 @@
         <p class="section-subtitle">SEASONAL CURATION</p>
         <h2 class="section-title">계절을 담은 NS 셀렉션</h2>
         <p class="section-desc">
-          한겨울을 녹이는 극상의 극세사 담요부터 지난 여름 완판을 기록한 양산과 넥쿨러까지,<br>
+          무릎에 덮는 코지 담요부터 소파와 침대에 어울리는 극세사 담요까지,<br>
           계절의 가장 특별한 순간을 함께할 제품들을 소개합니다.
         </p>
       </div>
@@ -160,9 +159,6 @@
       <div class="trending-tags-bar">
         <span class="trending-label">🔥 실시간 추천:</span>
         <button type="button" class="trend-tag-btn" onclick="filterByKeyword('담요')">#극세사담요</button>
-        <button type="button" class="trend-tag-btn" onclick="filterByKeyword('캐시미어')">#캐시미어블랭킷</button>
-        <button type="button" class="trend-tag-btn" onclick="filterByKeyword('양산')">#완판암막양산</button>
-        <button type="button" class="trend-tag-btn" onclick="filterByKeyword('넥쿨러')">#아이스넥쿨러</button>
         <button type="button" class="trend-tag-btn" onclick="filterByKeyword('베이지')">#내추럴베이지</button>
       </div>
 
@@ -171,7 +167,6 @@
         <div class="season-tabs">
           <button class="season-tab active" data-filter="all">전체보기</button>
           <button class="season-tab" data-filter="winter">❄️ 윈터 담요 컬렉션</button>
-          <button class="season-tab" data-filter="summer">☀️ 서머 아카이브 (양산/넥쿨러)</button>
           <button class="season-tab" data-filter="best">★ 명예의 전당 베스트</button>
         </div>
         <div id="searchResultNotice" class="search-result-notice" style="display:none;"></div>
@@ -198,7 +193,6 @@
             NS HOME은 매일 변화하는 계절의 날씨 속에서 사람이 느끼는 가장 쾌적하고 편안한 온도를 고민합니다.
           </p>
           <p>
-            여름에는 뜨거운 태양과 습기를 차단하는 정교한 경량 암막 양산과 목 뒤를 얼음처럼 식혀주는 스마트 넥쿨러로 일상을 지켰으며, 
             차가운 바람이 시작되는 올겨울에는 살결에 닿는 첫 터치부터 포근한 온기가 감도는 고밀도 극세사 담요와 프리미엄 울 블랭킷을 완성했습니다.
           </p>
           <div class="story-stats">
@@ -294,9 +288,6 @@
           <h4 class="footer-title">COLLECTIONS</h4>
           <ul class="footer-links">
             <li><a href="#products" onclick="document.querySelector('[data-filter=winter]').click()">❄️ 윈터 극세사 담요</a></li>
-            <li><a href="#products" onclick="document.querySelector('[data-filter=winter]').click()">❄️ 캐시미어 울 블랭킷</a></li>
-            <li><a href="#products" onclick="document.querySelector('[data-filter=summer]').click()">☀️ 올데이 암막 양산</a></li>
-            <li><a href="#products" onclick="document.querySelector('[data-filter=summer]').click()">☀️ 스마트 에어로 넥쿨러</a></li>
           </ul>
         </div>
 
@@ -867,8 +858,8 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <!-- Application Scripts -->
-  <script src="products.js?v=cozy-colors1"></script>
-  <script src="app.js?v=checkout6"></script>
+  <script src="products.js?v=catalog7"></script>
+  <script src="app.js?v=catalog7"></script>
 <dialog class="cart-confirmation" id="cartConfirmation" aria-labelledby="cartConfirmationTitle">
   <h2 id="cartConfirmationTitle">장바구니에 담았습니다</h2>
   <p id="cartConfirmationItem"></p>
