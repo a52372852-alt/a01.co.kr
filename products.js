@@ -14,12 +14,15 @@ const PRODUCTS = [
       "images/cozy-knee-gray.jpg"
     ],
     detailImages: [
-      "images/detail/knee_detail_01_v2.png",
-      "images/detail/knee_detail_02.png",
-      "images/detail/knee_detail_03.png",
-      "images/detail/knee_detail_04.png",
-      "images/detail/knee_detail_05.png",
-      "images/detail/knee_detail_06.png"
+      "images/detail/cozy-20261226/01.png",
+      "images/detail/cozy-20261226/blanket-loop.webp",
+      "images/detail/cozy-20261226/02.png",
+      "images/detail/cozy-20261226/03.png",
+      "images/detail/cozy-20261226/04.png",
+      "images/detail/cozy-20261226/05.png",
+      "images/detail/cozy-20261226/06.png",
+      "images/detail/cozy-20261226/07.png",
+      "images/detail/cozy-20261226/08.png"
     ],
     badge: "베스트 1위",
     tags: ["무릎담요", "극세사섬유", "코지그레이", "차량/캠핑용", "사무실/소파용"],
@@ -54,12 +57,15 @@ const PRODUCTS = [
       "images/cozy-knee-beige.jpg"
     ],
     detailImages: [
-      "images/detail/knee_detail_01_v2.png",
-      "images/detail/knee_detail_02.png",
-      "images/detail/knee_detail_03.png",
-      "images/detail/knee_detail_04.png",
-      "images/detail/knee_detail_05.png",
-      "images/detail/knee_detail_06.png"
+      "images/detail/cozy-20261226/01.png",
+      "images/detail/cozy-20261226/blanket-loop.webp",
+      "images/detail/cozy-20261226/02.png",
+      "images/detail/cozy-20261226/03.png",
+      "images/detail/cozy-20261226/04.png",
+      "images/detail/cozy-20261226/05.png",
+      "images/detail/cozy-20261226/06.png",
+      "images/detail/cozy-20261226/07.png",
+      "images/detail/cozy-20261226/08.png"
     ],
     badge: "인기 추천",
     tags: ["무릎담요", "극세사섬유", "코지베이지", "기계세탁", "사무실/소파용"],
@@ -94,12 +100,15 @@ const PRODUCTS = [
       "images/cozy-knee-blue.jpg"
     ],
     detailImages: [
-      "images/detail/knee_detail_01_v2.png",
-      "images/detail/knee_detail_02.png",
-      "images/detail/knee_detail_03.png",
-      "images/detail/knee_detail_04.png",
-      "images/detail/knee_detail_05.png",
-      "images/detail/knee_detail_06.png"
+      "images/detail/cozy-20261226/01.png",
+      "images/detail/cozy-20261226/blanket-loop.webp",
+      "images/detail/cozy-20261226/02.png",
+      "images/detail/cozy-20261226/03.png",
+      "images/detail/cozy-20261226/04.png",
+      "images/detail/cozy-20261226/05.png",
+      "images/detail/cozy-20261226/06.png",
+      "images/detail/cozy-20261226/07.png",
+      "images/detail/cozy-20261226/08.png"
     ],
     badge: "시즌 신상",
     tags: ["무릎담요", "극세사섬유", "코지블루", "감성홈카페", "학생/사무실"],
