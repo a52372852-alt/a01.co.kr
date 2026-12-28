@@ -162,6 +162,7 @@ const PRODUCTS = [
     ],
     detailImages: [
       "images/detail/knee_detail_07.png",
+      "images/detail/bedding-neck-down-loop.mp4",
       "images/detail/knee_detail_08.png",
       "images/detail/knee_detail_09.png",
       "images/detail/knee_detail_10.png",
@@ -211,6 +212,7 @@ const PRODUCTS = [
     ],
     detailImages: [
       "images/detail/knee_detail_07.png",
+      "images/detail/bedding-neck-down-loop.mp4",
       "images/detail/knee_detail_08.png",
       "images/detail/knee_detail_09.png",
       "images/detail/knee_detail_10.png",
@@ -260,6 +262,7 @@ const PRODUCTS = [
     ],
     detailImages: [
       "images/detail/knee_detail_07.png",
+      "images/detail/bedding-neck-down-loop.mp4",
       "images/detail/knee_detail_08.png",
       "images/detail/knee_detail_09.png",
       "images/detail/knee_detail_10.png",
