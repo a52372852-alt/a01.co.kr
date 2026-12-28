@@ -38,8 +38,13 @@ const PRODUCTS = [
     details: [
       { label: "상품명", value: "NS 코지 극세사 무릎담요" },
       { label: "규격/사이즈", value: "무릎담요 (100 x 150cm)" },
-      { label: "소재", value: "프리미엄 A-CLASS 고밀도 극세사 플리스 100%" },
+      { label: "소재", value: "폴리에스터 100%" },
       { label: "마감", value: "헤링본 엣지 파이핑 세련된 밴딩 마감" },
+      { label: "제조자", value: "NS HOME OEM 제품" },
+      { label: "수입자", value: "NS HOME" },
+      { label: "제조국", value: "중국" },
+      { label: "품질보증기준", value: "초기 제품 하자 시 100% 교환. 관계 법령에 따른 청약철회·환불 권리는 별도로 보장됩니다." },
+      { label: "A/S 책임자 및 전화번호", value: "NS HOME 고객센터 070-4517-3352" },
       { label: "세탁방법", value: "세탁망 사용 울코스 찬물 세탁, 자연 건조 권장" }
     ]
   },
@@ -81,8 +86,13 @@ const PRODUCTS = [
     details: [
       { label: "상품명", value: "NS 코지 극세사 무릎담요" },
       { label: "규격/사이즈", value: "무릎담요 (100 x 150cm)" },
-      { label: "소재", value: "프리미엄 A-CLASS 고밀도 극세사 플리스 100%" },
+      { label: "소재", value: "폴리에스터 100%" },
       { label: "마감", value: "헤링본 엣지 파이핑 세련된 밴딩 마감" },
+      { label: "제조자", value: "NS HOME OEM 제품" },
+      { label: "수입자", value: "NS HOME" },
+      { label: "제조국", value: "중국" },
+      { label: "품질보증기준", value: "초기 제품 하자 시 100% 교환. 관계 법령에 따른 청약철회·환불 권리는 별도로 보장됩니다." },
+      { label: "A/S 책임자 및 전화번호", value: "NS HOME 고객센터 070-4517-3352" },
       { label: "세탁방법", value: "세탁망 사용 울코스 찬물 세탁, 자연 건조 권장" }
     ]
   },
@@ -124,8 +134,13 @@ const PRODUCTS = [
     details: [
       { label: "상품명", value: "NS 코지 극세사 무릎담요" },
       { label: "규격/사이즈", value: "무릎담요 (100 x 150cm)" },
-      { label: "소재", value: "프리미엄 A-CLASS 고밀도 극세사 플리스 100%" },
+      { label: "소재", value: "폴리에스터 100%" },
       { label: "마감", value: "헤링본 엣지 파이핑 세련된 밴딩 마감" },
+      { label: "제조자", value: "NS HOME OEM 제품" },
+      { label: "수입자", value: "NS HOME" },
+      { label: "제조국", value: "중국" },
+      { label: "품질보증기준", value: "초기 제품 하자 시 100% 교환. 관계 법령에 따른 청약철회·환불 권리는 별도로 보장됩니다." },
+      { label: "A/S 책임자 및 전화번호", value: "NS HOME 고객센터 070-4517-3352" },
       { label: "세탁방법", value: "세탁망 사용 울코스 찬물 세탁, 자연 건조 권장" }
     ]
   },
@@ -168,8 +183,13 @@ const PRODUCTS = [
     details: [
       { label: "상품명", value: "NS 코지 소파 & 침구용 극세사 담요" },
       { label: "규격/사이즈", value: "싱글 150x200cm (42,000원) / 더블 180x200cm (49,000원)" },
-      { label: "소재", value: "프리미엄 A-CLASS 고밀도 극세사 플리스 100%" },
+      { label: "소재", value: "폴리에스터 100%" },
       { label: "마감", value: "헤링본 엣지 파이핑 세련된 밴딩 마감" },
+      { label: "제조자", value: "NS HOME OEM 제품" },
+      { label: "수입자", value: "NS HOME" },
+      { label: "제조국", value: "중국" },
+      { label: "품질보증기준", value: "초기 제품 하자 시 100% 교환. 관계 법령에 따른 청약철회·환불 권리는 별도로 보장됩니다." },
+      { label: "A/S 책임자 및 전화번호", value: "NS HOME 고객센터 070-4517-3352" },
       { label: "세탁방법", value: "세탁망 사용 울코스 찬물 세탁, 자연 건조 권장" }
     ]
   },
@@ -212,8 +232,13 @@ const PRODUCTS = [
     details: [
       { label: "상품명", value: "NS 코지 소파 & 침구용 극세사 담요" },
       { label: "규격/사이즈", value: "싱글 150x200cm (42,000원) / 더블 180x200cm (49,000원)" },
-      { label: "소재", value: "프리미엄 A-CLASS 고밀도 극세사 플리스 100%" },
+      { label: "소재", value: "폴리에스터 100%" },
       { label: "마감", value: "헤링본 엣지 파이핑 세련된 밴딩 마감" },
+      { label: "제조자", value: "NS HOME OEM 제품" },
+      { label: "수입자", value: "NS HOME" },
+      { label: "제조국", value: "중국" },
+      { label: "품질보증기준", value: "초기 제품 하자 시 100% 교환. 관계 법령에 따른 청약철회·환불 권리는 별도로 보장됩니다." },
+      { label: "A/S 책임자 및 전화번호", value: "NS HOME 고객센터 070-4517-3352" },
       { label: "세탁방법", value: "세탁망 사용 울코스 찬물 세탁, 자연 건조 권장" }
     ]
   },
@@ -256,8 +281,13 @@ const PRODUCTS = [
     details: [
       { label: "상품명", value: "NS 코지 소파 & 침구용 극세사 담요" },
       { label: "규격/사이즈", value: "싱글 150x200cm (42,000원) / 더블 180x200cm (49,000원)" },
-      { label: "소재", value: "프리미엄 A-CLASS 고밀도 극세사 플리스 100%" },
+      { label: "소재", value: "폴리에스터 100%" },
       { label: "마감", value: "헤링본 엣지 파이핑 세련된 밴딩 마감" },
+      { label: "제조자", value: "NS HOME OEM 제품" },
+      { label: "수입자", value: "NS HOME" },
+      { label: "제조국", value: "중국" },
+      { label: "품질보증기준", value: "초기 제품 하자 시 100% 교환. 관계 법령에 따른 청약철회·환불 권리는 별도로 보장됩니다." },
+      { label: "A/S 책임자 및 전화번호", value: "NS HOME 고객센터 070-4517-3352" },
       { label: "세탁방법", value: "세탁망 사용 울코스 찬물 세탁, 자연 건조 권장" }
     ]
   }

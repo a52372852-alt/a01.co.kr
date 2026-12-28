@@ -13,7 +13,7 @@ function renderOrder() {
     line.textContent = item.name + ' · ' + item.color + ' / ' + item.size + ' × ' + item.qty + ' · ' + amount.toLocaleString('ko-KR') + '원';
     list.appendChild(line);
   }
-  const shipping = subtotal >= 30000 ? 0 : 3000;
+  const shipping = 0;
   const discount = selection.discount === 3000 ? 3000 : 0;
   const totals = {subtotal, shipping, discount: -discount || 0, total: Math.max(0, subtotal + shipping - discount)};
   for (const [id, amount] of Object.entries(totals)) {

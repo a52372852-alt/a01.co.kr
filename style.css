@@ -2624,3 +2624,8 @@ img {
   margin-top: 100px !important;
   margin-bottom: 100px !important;
 }
+
+.shipping-policy-banner {text-align:center;padding:55px 16px;background:#fff;color:#2d2824}
+.shipping-policy-banner strong {font-size:clamp(28px,5vw,48px)}
+.shipping-policy-banner p {margin:12px 0;font-weight:700}
+.shipping-policy-banner small {color:#786a60}
