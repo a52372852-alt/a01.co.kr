@@ -22,7 +22,7 @@ const PRODUCTS = [
       "images/detail/cozy-20261226/05.png",
       "images/detail/cozy-20261226/06.png",
       "images/detail/cozy-20261226/07.png",
-      "images/detail/cozy-20261226/08.png"
+      "images/detail/cozy-20261226/08.png?v=updated12"
     ],
     badge: "베스트 1위",
     tags: ["무릎담요", "극세사섬유", "코지그레이", "차량/캠핑용", "사무실/소파용"],
@@ -70,7 +70,7 @@ const PRODUCTS = [
       "images/detail/cozy-20261226/05.png",
       "images/detail/cozy-20261226/06.png",
       "images/detail/cozy-20261226/07.png",
-      "images/detail/cozy-20261226/08.png"
+      "images/detail/cozy-20261226/08.png?v=updated12"
     ],
     badge: "인기 추천",
     tags: ["무릎담요", "극세사섬유", "코지베이지", "기계세탁", "사무실/소파용"],
@@ -118,7 +118,7 @@ const PRODUCTS = [
       "images/detail/cozy-20261226/05.png",
       "images/detail/cozy-20261226/06.png",
       "images/detail/cozy-20261226/07.png",
-      "images/detail/cozy-20261226/08.png"
+      "images/detail/cozy-20261226/08.png?v=updated12"
     ],
     badge: "시즌 신상",
     tags: ["무릎담요", "극세사섬유", "코지블루", "감성홈카페", "학생/사무실"],
