@@ -15,7 +15,7 @@ const PRODUCTS = [
     ],
     detailImages: [
       "images/detail/cozy-20261226/01.png",
-      "images/detail/cozy-20261226/blanket-loop.webp",
+      "images/detail/cozy-20261226/blanket-loop.mp4",
       "images/detail/cozy-20261226/02.png",
       "images/detail/cozy-20261226/03.png",
       "images/detail/cozy-20261226/04.png",
@@ -63,7 +63,7 @@ const PRODUCTS = [
     ],
     detailImages: [
       "images/detail/cozy-20261226/01.png",
-      "images/detail/cozy-20261226/blanket-loop.webp",
+      "images/detail/cozy-20261226/blanket-loop.mp4",
       "images/detail/cozy-20261226/02.png",
       "images/detail/cozy-20261226/03.png",
       "images/detail/cozy-20261226/04.png",
@@ -111,7 +111,7 @@ const PRODUCTS = [
     ],
     detailImages: [
       "images/detail/cozy-20261226/01.png",
-      "images/detail/cozy-20261226/blanket-loop.webp",
+      "images/detail/cozy-20261226/blanket-loop.mp4",
       "images/detail/cozy-20261226/02.png",
       "images/detail/cozy-20261226/03.png",
       "images/detail/cozy-20261226/04.png",

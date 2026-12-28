@@ -778,7 +778,9 @@ function renderProductPage(productId) {
     if (selectedProduct.detailImages && selectedProduct.detailImages.length > 0) {
       modalDetailImages.innerHTML = selectedProduct.detailImages.map((img, idx) => img === 'images/detail/cozy-20261226/01.png'
         ? '<div class="shipping-policy-banner"><strong>전 상품 무료배송</strong><p>평일 낮 12시 이전 구매 시 당일 출고 · 롯데택배</p><small>수령일은 택배사 및 지역 사정에 따라 달라질 수 있습니다.</small></div>'
-        : `
+        : img.endsWith('.mp4')
+          ? '<video class="detail-loop-video" autoplay muted loop playsinline preload="metadata" aria-label="무릎담요 제품 영상"><source src="' + img + '" type="video/mp4"></video>'
+          : `
         <img src="${img}" alt="${selectedProduct.name} 상세페이지 ${idx + 1}" loading="lazy" style="width:100%; max-width:860px; height:auto; display:block; margin:0 auto;">
       `).join('');
       modalDetailImages.style.display = 'flex';
