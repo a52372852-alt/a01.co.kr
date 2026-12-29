@@ -918,7 +918,7 @@ function removeCartItem(key) {
   cart = cart.filter(i => i.key !== key);
   saveCart();
   updateCartUI();
-  showToast('상품이 장바구니에서 삭제되었습니다.');
+  showToast('상품이 장바구니에서 삭제되었습니다.', 'center');
 }
 
 function saveCart() {
