@@ -918,7 +918,7 @@ function removeCartItem(key) {
   cart = cart.filter(i => i.key !== key);
   saveCart();
   updateCartUI();
-  showToast('상품이 장바구니에서 삭제되었습니다.', 'center');
+  showToast('상품이 장바구니에서 삭제되었습니다.', 'cart-center');
 }
 
 function saveCart() {
@@ -1689,7 +1689,10 @@ window.deleteCustomProduct = function(id) {
 let toastTimer = null;
 function showToast(message, position = 'corner') {
   if (!toastEl) return;
-  toastEl.classList.toggle('toast-center', position === 'center');
+  const target = position === 'cart-center' && cartDrawer?.classList.contains('active')
+    ? cartDrawer : document.body;
+  target.appendChild(toastEl);
+  toastEl.classList.toggle('toast-center', position === 'center' || position === 'cart-center');
   toastEl.textContent = message;
   toastEl.classList.add('active');
   clearTimeout(toastTimer);
